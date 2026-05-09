@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Sukuk Portfolio — Syamsi Mustofa Singgih Prayogo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-900: #04342C;
+    --green-800: #085041;
+    --green-700: #0F6E56;
+    --green-600: #1D9E75;
+    --green-400: #5DCAA5;
+    --green-200: #9FE1CB;
+    --green-100: #C7EEE1;
+    --green-50:  #E1F5EE;
+    --earth-800: #3B2A1A;
+    --earth-600: #7A5C3C;
+    --earth-200: #D9C4A8;
+    --earth-50:  #FAF5EE;
+    --amber-600: #B86A00;
+    --amber-100: #FDEBD0;
+    --blue-700:  #1152A3;
+    --blue-50:   #EAF1FB;
+    --red-600:   #C0392B;
+    --red-50:    #FDECEA;
+    --text:      #1A1A1A;
+    --text-muted:#5A5A5A;
+    --border:    rgba(0,0,0,0.08);
+    --bg:        #FAFAF8;
+    --white:     #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,248,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--green-800); }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a { font-size: .875rem; color: var(--text-muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--green-700); }
+
+  /* ── SECTIONS ── */
+  section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  section + section { padding-top: 0; }
+
+  h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.25; }
+  h2 { font-size: 2rem; color: var(--green-900); margin-bottom: 1rem; }
+  h3 { font-size: 1.3rem; color: var(--green-800); margin-bottom: .5rem; }
+
+  .label {
+    display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--green-700); margin-bottom: .5rem;
+    background: var(--green-50); padding: .25rem .75rem; border-radius: 20px;
+  }
+
+  p { color: var(--text-muted); margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── HERO ── */
+  .hero-wrap {
+    background: var(--green-900);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    position: relative; z-index: 1;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-bg-circles span {
+    position: absolute; border-radius: 50%;
+    background: rgba(93,202,165,.07);
+  }
+  .hero-bg-circles span:nth-child(1) { width: 500px; height: 500px; right: -150px; top: -100px; }
+  .hero-bg-circles span:nth-child(2) { width: 300px; height: 300px; right: 100px; bottom: -80px; background: rgba(29,158,117,.1); }
+  .hero-bg-circles span:nth-child(3) { width: 200px; height: 200px; left: -60px; bottom: -40px; background: rgba(93,202,165,.05); }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--green-400); background: rgba(93,202,165,.1);
+    border: 1px solid rgba(93,202,165,.25);
+    padding: .35rem 1rem; border-radius: 20px; margin-bottom: 1.75rem;
+  }
+  .hero-badge svg { width: 14px; height: 14px; }
+
+  .hero-inner h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    margin-bottom: 1.25rem;
+    max-width: 700px;
+  }
+  .hero-inner h1 em { font-style: italic; color: var(--green-400); }
+
+  .hero-inner p {
+    color: var(--green-200);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    font-size: .8rem; color: var(--green-400);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: .4rem; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px; background: rgba(255,255,255,.08);
+    border-top: 1px solid rgba(255,255,255,.1);
+    margin-top: 3rem;
+  }
+  .hero-stat {
+    padding: 1.5rem 2rem;
+    background: var(--green-900);
+    transition: background .2s;
+  }
+  .hero-stat:hover { background: rgba(255,255,255,.04); }
+  .hero-stat .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: #fff;
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .hero-stat .val em { color: var(--green-400); font-style: normal; }
+  .hero-stat .desc { font-size: .75rem; color: var(--green-200); line-height: 1.4; }
+
+  /* ── DIVIDER ── */
+  .section-divider { height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+  /* ── WHAT IS ── */
+  .explainer-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
+  }
+  .explainer-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .explainer-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,.07); }
+  .explainer-card .icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .explainer-card h3 { font-size: 1rem; margin-bottom: .4rem; }
+  .explainer-card p { font-size: .875rem; }
+
+  /* ── FLOW ── */
+  .flow-wrap {
+    background: var(--green-50); border-radius: 20px;
+    padding: 2rem; margin-top: 2rem;
+  }
+  .flow-title { font-size: .8rem; font-weight: 600; color: var(--green-700); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .flow-steps {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+  }
+  .flow-step {
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    text-align: center; flex: 1; min-width: 90px;
+  }
+  .flow-step .step-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 600; color: var(--white);
+    background: var(--green-700);
+  }
+  .flow-step .step-label { font-size: .75rem; font-weight: 500; color: var(--green-800); }
+  .flow-step .step-sub { font-size: .68rem; color: var(--green-700); }
+  .flow-arrow {
+    font-size: 1.2rem; color: var(--green-600); flex-shrink: 0;
+  }
+
+  /* ── NUMBERS STRIP ── */
+  .numbers-strip {
+    background: var(--green-700);
+    padding: 3rem 2rem;
+  }
+  .numbers-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .num-item .big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: #fff; line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .num-item .big em { color: var(--green-400); font-style: normal; }
+  .num-item .desc { font-size: .8rem; color: var(--green-200); line-height: 1.4; }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top: 2rem; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 24px; top: 0; bottom: 0;
+    width: 2px; background: var(--green-100);
+  }
+  .tl-item {
+    display: flex; gap: 1.25rem; margin-bottom: 2rem;
+    position: relative;
+  }
+  .tl-dot {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--green-700); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: .9rem;
+    flex-shrink: 0; position: relative; z-index: 1;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--green-400);
+  }
+  .tl-dot.past { background: var(--green-900); box-shadow: 0 0 0 2px var(--green-700); }
+  .tl-dot.future { background: var(--amber-600); box-shadow: 0 0 0 2px #FBBF24; }
+  .tl-body {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.1rem 1.25rem; flex: 1;
+    transition: box-shadow .2s;
+  }
+  .tl-body:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+  .tl-year { font-size: .72rem; font-weight: 700; color: var(--green-700); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .3rem; }
+  .tl-body h3 { font-size: 1rem; margin-bottom: .3rem; }
+  .tl-body p { font-size: .875rem; }
+
+  /* ── SECTORS ── */
+  .sectors-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .sector-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem; position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sector-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .sector-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .sector-card.rail::before { background: var(--green-600); }
+  .sector-card.brt::before  { background: #2E86AB; }
+  .sector-card.ev::before   { background: #6A5AE0; }
+  .sector-card.evinfra::before { background: var(--amber-600); }
+  .sector-card.tech::before { background: var(--green-900); }
+  .sector-card .s-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+  .sector-card h3 { font-size: .95rem; margin-bottom: .3rem; }
+  .sector-card p { font-size: .8rem; line-height: 1.5; }
+  .sector-card .badge {
+    display: inline-block; font-size: .68rem; font-weight: 600;
+    padding: .2rem .6rem; border-radius: 20px; margin-top: .6rem;
+  }
+
+  /* ── SCENARIOS ── */
+  .scenario-intro {
+    background: var(--earth-50); border: 1px solid var(--earth-200);
+    border-radius: 16px; padding: 1.5rem 2rem; margin-top: 2rem; margin-bottom: 1.5rem;
+  }
+  .scenario-intro p { font-size: .9rem; }
+  .scenarios-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .sc-card {
+    border-radius: 16px; padding: 1.5rem;
+    border: 1.5px solid transparent;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sc-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .sc-card.bau   { background: #F5F5F3; border-color: #D0CEC8; }
+  .sc-card.s1    { background: var(--blue-50); border-color: #B8D0F5; }
+  .sc-card.s2    { background: var(--green-50); border-color: var(--green-200); }
+  .sc-card.s3    { background: var(--green-900); }
+  .sc-card .sc-tag { font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .75rem; }
+  .sc-card.bau .sc-tag   { color: #888; }
+  .sc-card.s1 .sc-tag    { color: var(--blue-700); }
+  .sc-card.s2 .sc-tag    { color: var(--green-700); }
+  .sc-card.s3 .sc-tag    { color: var(--green-400); }
+  .sc-card .sc-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; line-height: 1; margin-bottom: .4rem;
+  }
+  .sc-card.bau .sc-val   { color: #555; }
+  .sc-card.s1 .sc-val    { color: var(--blue-700); }
+  .sc-card.s2 .sc-val    { color: var(--green-700); }
+  .sc-card.s3 .sc-val    { color: #fff; }
+  .sc-card .sc-unit { font-size: .75rem; font-weight: 500; }
+  .sc-card.bau .sc-unit  { color: #888; }
+  .sc-card.s1 .sc-unit   { color: var(--blue-700); }
+  .sc-card.s2 .sc-unit   { color: var(--green-600); }
+  .sc-card.s3 .sc-unit   { color: var(--green-400); }
+  .sc-card .sc-title { font-size: .95rem; font-weight: 600; margin: .75rem 0 .4rem; }
+  .sc-card.bau .sc-title { color: #333; }
+  .sc-card.s1 .sc-title  { color: var(--blue-700); }
+  .sc-card.s2 .sc-title  { color: var(--green-800); }
+  .sc-card.s3 .sc-title  { color: #fff; }
+  .sc-card .sc-desc { font-size: .8rem; line-height: 1.6; }
+  .sc-card.bau .sc-desc  { color: #777; }
+  .sc-card.s1 .sc-desc   { color: #446; }
+  .sc-card.s2 .sc-desc   { color: var(--green-800); }
+  .sc-card.s3 .sc-desc   { color: var(--green-200); }
+
+  /* emission bar chart */
+  .em-chart { margin-top: 2rem; }
+  .em-row { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+  .em-label { font-size: .8rem; font-weight: 500; color: var(--text-muted); width: 160px; flex-shrink: 0; }
+  .em-track { flex: 1; height: 20px; background: #EBEBEB; border-radius: 20px; overflow: hidden; }
+  .em-fill { height: 100%; border-radius: 20px; position: relative; transition: width 1s ease; }
+  .em-fill .em-val {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font-size: .68rem; font-weight: 700; color: #fff; white-space: nowrap;
+  }
+  .em-fill.bau   { background: #A0A0A0; }
+  .em-fill.s1    { background: #2E86AB; }
+  .em-fill.s2    { background: var(--green-600); }
+  .em-fill.s3    { background: var(--green-900); }
+
+  /* ── METHODS ── */
+  .methods-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .method-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+  }
+  .method-card .m-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--green-100); line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .method-card h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+  .method-card ul { padding-left: 1.1rem; }
+  .method-card ul li { font-size: .875rem; color: var(--text-muted); margin-bottom: .3rem; }
+
+  /* ── RECOMMENDATIONS ── */
+  .recs-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .rec-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+    display: flex; gap: .875rem; align-items: flex-start;
+    transition: box-shadow .2s;
+  }
+  .rec-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.07); }
+  .rec-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .rec-icon.g1 { background: var(--green-50); }
+  .rec-icon.g2 { background: var(--blue-50); }
+  .rec-icon.g3 { background: var(--amber-100); }
+  .rec-icon.g4 { background: #F3EEF9; }
+  .rec-icon.g5 { background: var(--red-50); }
+  .rec-icon.g6 { background: var(--green-50); }
+  .rec-body h4 { font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: .25rem; }
+  .rec-body p  { font-size: .8rem; line-height: 1.5; }
+
+  /* ── ABOUT ── */
+  .about-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.5rem; align-items: center;
+    margin-top: 2rem;
+  }
+  .about-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--green-700);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: #fff;
+    flex-shrink: 0;
+  }
+  .about-info h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+  .about-info .role { font-size: .8rem; color: var(--green-700); font-weight: 600; margin-bottom: .75rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .about-tag {
+    font-size: .72rem; font-weight: 500; padding: .25rem .7rem;
+    border-radius: 20px; background: var(--green-50); color: var(--green-800);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-900); padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  footer .foot-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: #fff; margin-bottom: .5rem; }
+  footer p { font-size: .78rem; color: var(--green-200); margin-bottom: .3rem; }
+  footer .foot-note { font-size: .7rem; color: var(--green-700); margin-top: .75rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .explainer-grid, .methods-grid, .recs-grid { grid-template-columns: 1fr; }
+    .about-card { grid-template-columns: 1fr; text-align: center; }
+    .about-avatar { margin: 0 auto; }
+    .flow-steps { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+    .em-label { width: 110px; font-size: .72rem; }
+    h2 { font-size: 1.6rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0; animation: fadeUp .6s ease forwards;
+  }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+  .d5 { animation-delay: .5s; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 Green Sukuk Portfolio</div>
+  <div class="nav-links">
+    <a href="#what">What is Green Sukuk?</a>
+    <a href="#numbers">Key Numbers</a>
+    <a href="#timeline">Journey</a>
+    <a href="#sectors">Transport</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#recs">Recommendations</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-bg-circles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge fade-up d1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Master's Thesis · UIII Depok · 2025
+    </div>
+    <h1 class="fade-up d2">
+      Can <em>Islamic Green Finance</em><br>Clean Up Indonesia's Air?
+    </h1>
+    <p class="fade-up d3">
+      Green Sukuk is a Sharia-compliant investment bond that funds eco-friendly projects.
+      This research explores how Indonesia can use it to build cleaner transport —
+      and reach <strong>zero net emissions by 2060</strong>.
+    </p>
+    <div class="hero-meta fade-up d4">
+      <span>✍️ Syamsi Mustofa Singgih Prayogo</span>
+      <span>🎓 Master of Finance in Sustainable Finance</span>
+      <span>📅 Defended June 2025</span>
+    </div>
+  </div>
+  <div class="hero-stats fade-up d5">
+    <div class="hero-stat">
+      <div class="val">#<em>3</em></div>
+      <div class="desc">Indonesia's global rank in green sukuk issuance (Q3 2023)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val">$<em>6.9B</em></div>
+      <div class="desc">Total green sukuk raised by Indonesia (2018–2022)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val"><em>32%</em></div>
+      <div class="desc">Share of green sukuk funds going to sustainable transport</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val"><em>2060</em></div>
+      <div class="desc">Indonesia's target year for zero net carbon emissions (NZE)</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT IS GREEN SUKUK -->
+<section id="what">
+  <div class="reveal">
+    <span class="label">What is Green Sukuk?</span>
+    <h2>Think of it as an eco-friendly community investment</h2>
+    <p>A sukuk is like a bond — you invest your money, and you get a return later. A <strong>green sukuk</strong> goes one step further: the money must be used for verified environmental projects. It's rooted in Islamic finance principles — no interest, no speculation, and it must benefit society.</p>
+  </div>
+
+  <div class="explainer-grid reveal">
+    <div class="explainer-card">
+      <div class="icon" style="background:#E1F5EE;">🕌</div>
+      <h3>Sharia Compliant</h3>
+      <p>Unlike conventional bonds, sukuk is based on real assets and follows Islamic law. No gambling, no unfair gains. The profit comes from leasing government property, not interest.</p>
+    </div>
+    <div class="explainer-card">
+      <div class="icon" style="background:#EAF3DE;">🌱</div>
+      <h3>Must Fund Green Projects</h3>
+      <p>Before issuing, the government must prove the projects are genuinely green — verified by international bodies like CICERO. Projects include railways, electric buses, and EV infrastructure.</p>
+    </div>
+    <div class="explainer-card">
+      <div class="icon" style="background:#E6F1FB;">📊</div>
+      <h3>Transparent Reporting</h3>
+      <p>Issuers must publish regular reports showing exactly how the money was used and how much CO₂ was reduced. This keeps everyone accountable.</p>
+    </div>
+    <div class="explainer-card">
+      <div class="icon" style="background:#FAEEDA;">🌍</div>
+      <h3>Supports Global Goals</h3>
+      <p>Green sukuk helps Indonesia contribute to the Paris Agreement, the UN's Sustainable Development Goals (SDGs), and the national net zero emission target by 2060.</p>
+    </div>
+  </div>
+
+  <div class="flow-wrap reveal">
+    <div class="flow-title">💡 How it works — step by step</div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-icon">🏛️</div>
+        <div class="step-label">Government</div>
+        <div class="step-sub">Needs money for green projects</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">📝</div>
+        <div class="step-label">Issues Sukuk</div>
+        <div class="step-sub">Via a Special Purpose Vehicle (SPV)</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">👥</div>
+        <div class="step-label">Investors Buy In</div>
+        <div class="step-sub">Local & global investors</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">💰</div>
+        <div class="step-label">Funds Raised</div>
+        <div class="step-sub">6.5% annual return to investors</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">🚆</div>
+        <div class="step-label">Green Projects</div>
+        <div class="step-sub">Rail, EV, BRT, hydrogen tech</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">🌿</div>
+        <div class="step-label">Less CO₂</div>
+        <div class="step-sub">Cleaner air for everyone</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- KEY NUMBERS -->
+<div class="numbers-strip" id="numbers">
+  <div class="numbers-inner">
+    <div class="num-item reveal">
+      <div class="big"><em>2018</em></div>
+      <div class="desc">Year Indonesia became the world's first sovereign green sukuk issuer</div>
+    </div>
+    <div class="num-item reveal">
+      <div class="big"><em>9</em></div>
+      <div class="desc">Eligible green sectors in Indonesia's official framework</div>
+    </div>
+    <div class="num-item reveal">
+      <div class="big"><em>74</em></div>
+      <div class="desc">Global research papers on green sukuk analyzed in this study</div>
+    </div>
+    <div class="num-item reveal">
+      <div class="big"><em>7</em></div>
+      <div class="desc">Interconnected system models built to simulate the future</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="reveal">
+    <span class="label">Indonesia's Green Sukuk Journey</span>
+    <h2>From a bold idea in 2017 to a global leader</h2>
+    <p>Indonesia didn't just adopt green sukuk — it invented the sovereign model the world now follows. Here's how the story unfolded.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot past" style="font-size:.7rem;font-weight:700;">2017</div>
+      <div class="tl-body">
+        <div class="tl-year">🔧 Framework Established</div>
+        <h3>Indonesia builds the blueprint</h3>
+        <p>The government launches the official Green Bond & Green Sukuk Framework — defining 9 eligible sectors, how funds must be managed, and what projects qualify as "green". This was Indonesia's foundation for everything that followed.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot past" style="font-size:.7rem;font-weight:700;">2018</div>
+      <div class="tl-body">
+        <div class="tl-year">🌍 World First</div>
+        <h3>Indonesia makes history</h3>
+        <p>The world's first sovereign green sukuk is issued — raising <strong>IDR 17.5 trillion</strong>. No other country had done this before. Indonesia put Islamic finance on the global climate map.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot past" style="font-size:.7rem;font-weight:700;">2022</div>
+      <div class="tl-body">
+        <div class="tl-year">🏆 Record Breaking</div>
+        <h3>$6.9 billion raised — a new record</h3>
+        <p>Indonesia issues its 5th global green sukuk with record-breaking achievements: the largest tranche ever printed internationally, the first 10-year tenor, and the first project-based green sukuk — giving more direct control over where funds go.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot" style="font-size:.7rem;font-weight:700;">2025</div>
+      <div class="tl-body">
+        <div class="tl-year">🔬 This Research</div>
+        <h3>First scientific model of green sukuk for transport</h3>
+        <p>This thesis is the first study to use system dynamics modelling to test green sukuk policy scenarios specifically for sustainable transportation in Indonesia — giving policymakers a real simulation tool to plan the road to 2060.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot future" style="font-size:.7rem;font-weight:700;">2057</div>
+      <div class="tl-body" style="background:var(--green-50);border-color:var(--green-200);">
+        <div class="tl-year" style="color:var(--amber-600);">🎯 Target (Best Case)</div>
+        <h3 style="color:var(--green-800);">Net Zero Emissions — 3 years early!</h3>
+        <p style="color:var(--green-700);">Under the optimistic scenario modelled in this research, Indonesia could reach net zero carbon emissions by 2057 — beating the 2060 national target. This requires doubling green sukuk issuance by 2030 and allocating 60% of transport funds to sustainable tech.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TRANSPORT SECTORS -->
+<section id="sectors">
+  <div class="reveal">
+    <span class="label">Where Does the Money Go?</span>
+    <h2>5 transport sectors funded by green sukuk</h2>
+    <p>Sustainable transportation receives the biggest slice of green sukuk proceeds — <strong>32.4%</strong> of all funds raised between 2018 and 2022. Here's what gets built.</p>
+  </div>
+
+  <div class="sectors-grid">
+    <div class="sector-card rail reveal">
+      <div class="s-icon">🚆</div>
+      <h3>Railway Infrastructure</h3>
+      <p>Building and expanding train networks that move thousands of people with far fewer emissions than private cars or planes.</p>
+      <span class="badge" style="background:var(--green-50);color:var(--green-800);">Largest allocation</span>
+    </div>
+    <div class="sector-card brt reveal">
+      <div class="s-icon">🚌</div>
+      <h3>Bus Rapid Transit (BRT)</h3>
+      <p>Dedicated bus lanes and electric bus fleets (like TransJakarta) that make public transport fast, affordable, and clean.</p>
+      <span class="badge" style="background:#EAF3FB;color:#1152A3;">Major investment</span>
+    </div>
+    <div class="sector-card ev reveal">
+      <div class="s-icon">⚡</div>
+      <h3>Electric Vehicles (EV)</h3>
+      <p>Supporting Indonesia's shift to battery-electric cars, motorbikes, and public transport with subsidies and conversion programs.</p>
+      <span class="badge" style="background:#F3EEF9;color:#5B21B6;">Growing fast</span>
+    </div>
+    <div class="sector-card evinfra reveal">
+      <div class="s-icon">🔋</div>
+      <h3>EV Charging Infrastructure</h3>
+      <p>Building SPKLU charging stations across the country so EV owners have convenient, affordable access to clean energy.</p>
+      <span class="badge" style="background:var(--amber-100);color:var(--amber-600);">Expanding network</span>
+    </div>
+    <div class="sector-card tech reveal">
+      <div class="s-icon">🔬</div>
+      <h3>Green Transport Technology</h3>
+      <p>Investment in green hydrogen production, engine conversion technology, and next-generation clean mobility solutions.</p>
+      <span class="badge" style="background:var(--green-50);color:var(--green-900);">Future-focused</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SCENARIOS -->
+<section id="scenarios">
+  <div class="reveal">
+    <span class="label">What the Model Shows</span>
+    <h2>4 possible futures for Indonesia's CO₂ by 2060</h2>
+  </div>
+
+  <div class="scenario-intro reveal">
+    <p>🤔 <strong>How does the model work?</strong> This research built a computer simulation (called a system dynamics model) that mimics how green sukuk investments flow through the economy — and how much carbon gets cut as a result. The simulation ran from 2018 to 2060, testing different policy choices.</p>
+  </div>
+
+  <div class="scenarios-grid">
+    <div class="sc-card bau reveal">
+      <div class="sc-tag">⚠️ No Change (BaU)</div>
+      <div class="sc-val">652</div>
+      <div class="sc-unit">million tonnes CO₂ in 2060</div>
+      <div class="sc-title">Business as Usual</div>
+      <p class="sc-desc">If only rail and bus systems are funded, carbon emissions stay dangerously high. The 2060 target is missed by a large margin.</p>
+    </div>
+    <div class="sc-card s1 reveal">
+      <div class="sc-tag">📘 Scenario 1 — Cautious</div>
+      <div class="sc-val">493</div>
+      <div class="sc-unit">million tonnes CO₂ in 2060</div>
+      <div class="sc-title">Add EV + Green Tech</div>
+      <p class="sc-desc">Adding electric vehicles, charging stations, and green hydrogen funding cuts emissions by 24% compared to doing nothing. A good start — but still not enough.</p>
+    </div>
+    <div class="sc-card s2 reveal">
+      <div class="sc-tag">📗 Scenario 2 — Ambitious</div>
+      <div class="sc-val">132</div>
+      <div class="sc-unit">million tonnes CO₂ in 2060</div>
+      <div class="sc-title">Double Sukuk by 2030</div>
+      <p class="sc-desc">If Indonesia doubles its green sukuk issuance by 2030, emissions drop by 80% vs. the baseline. This is the power of investor confidence and strong policy.</p>
+    </div>
+    <div class="sc-card s3 reveal">
+      <div class="sc-tag">🌟 Scenario 3 — Optimistic</div>
+      <div class="sc-val">2057</div>
+      <div class="sc-unit">Net Zero achieved — 3 years early</div>
+      <div class="sc-title">Full Commitment</div>
+      <p class="sc-desc">Double sukuk growth by 2030 & 2035, allocate 60% of transport funds to sustainable tech. Indonesia reaches net zero 3 years ahead of schedule.</p>
+    </div>
+  </div>
+
+  <div class="em-chart reveal">
+    <h3 style="margin-bottom:1rem;font-size:1rem;">Carbon emissions in 2060 — scenario comparison</h3>
+    <div class="em-row">
+      <div class="em-label">No Change (BaU)</div>
+      <div class="em-track"><div class="em-fill bau" style="width:100%;"><span class="em-val">652 Mt CO₂e</span></div></div>
+    </div>
+    <div class="em-row">
+      <div class="em-label">Scenario 1 (Cautious)</div>
+      <div class="em-track"><div class="em-fill s1" style="width:75.6%;"><span class="em-val">493 Mt CO₂e</span></div></div>
+    </div>
+    <div class="em-row">
+      <div class="em-label">Scenario 2 (Ambitious)</div>
+      <div class="em-track"><div class="em-fill s2" style="width:20.2%;"><span class="em-val">132 Mt CO₂e</span></div></div>
+    </div>
+    <div class="em-row">
+      <div class="em-label">Scenario 3 (Optimistic)</div>
+      <div class="em-track"><div class="em-fill s3" style="width:8.7%;"><span class="em-val">~57 Mt CO₂e</span></div></div>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.75rem;">📌 Lower bar = fewer carbon emissions = better for the planet. Mt CO₂e = million tonnes of carbon dioxide equivalent.</p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WAS RESEARCHED -->
+<section>
+  <div class="reveal">
+    <span class="label">Research Methods</span>
+    <h2>How was this studied?</h2>
+    <p>Two powerful tools were combined — one to understand the past, one to model the future.</p>
+  </div>
+  <div class="methods-grid">
+    <div class="method-card reveal">
+      <div class="m-num">01</div>
+      <h3>📚 Bibliometrics Analysis</h3>
+      <p>A systematic review of all published research on green sukuk worldwide — using the Scopus database and VOSviewer software to map trends, countries, and knowledge gaps.</p>
+      <ul>
+        <li>74 global articles screened</li>
+        <li>25 most relevant selected</li>
+        <li>Period: 2017–2024</li>
+        <li>Countries mapped: Indonesia, Malaysia, UK, Pakistan, Saudi Arabia...</li>
+        <li>Result: Indonesia leads with 10 papers & 93 citations</li>
+      </ul>
+    </div>
+    <div class="method-card reveal">
+      <div class="m-num">02</div>
+      <h3>⚙️ System Dynamics Modelling</h3>
+      <p>A computer simulation built in Vensim software that tracks how green sukuk investments flow through Indonesia's transport system — and models the impact on carbon emissions over 40 years.</p>
+      <ul>
+        <li>7 interconnected subsystems built</li>
+        <li>Simulation period: 2018–2060</li>
+        <li>3 policy scenarios tested</li>
+        <li>Variables: sukuk issuance rate, CO₂ emissions, investor returns (6.5%/yr), financing proportions</li>
+        <li>Result: Net zero reachable by 2057</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- RECOMMENDATIONS -->
+<section id="recs">
+  <div class="reveal">
+    <span class="label">What Should Indonesia Do?</span>
+    <h2>6 recommendations for policymakers &amp; society</h2>
+    <p>Based on the research, here are clear actions that government, financial institutions, and citizens can take right now.</p>
+  </div>
+  <div class="recs-grid">
+    <div class="rec-card reveal">
+      <div class="rec-icon g1">🏛️</div>
+      <div class="rec-body">
+        <h4>Strengthen the Green Sukuk System</h4>
+        <p>Create clear rules for how funds are allocated. Build a transparent green project pipeline so investors know exactly where their money goes.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-icon g2">📢</div>
+      <div class="rec-body">
+        <h4>Educate the Public</h4>
+        <p>Most Indonesians don't know green sukuk exists. Public campaigns, community events, and school curricula can change that — and attract more local investors.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-icon g3">👁️</div>
+      <div class="rec-body">
+        <h4>Be Transparent &amp; Accountable</h4>
+        <p>Publish regular, easy-to-read reports on how green sukuk money is used and how much CO₂ is actually being reduced. This builds trust and fights greenwashing.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-icon g4">🗺️</div>
+      <div class="rec-body">
+        <h4>Plan in Phases</h4>
+        <p>Don't try to do everything at once. A phased approach — starting with rail and BRT, then adding EVs and green tech — is more sustainable and cost-effective.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-icon g5">📈</div>
+      <div class="rec-body">
+        <h4>Increase Issuance Rates</h4>
+        <p>The model shows that doubling green sukuk growth by 2030 is the single highest-impact action Indonesia can take. This requires bold government commitment.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-icon g6">🤝</div>
+      <div class="rec-body">
+        <h4>Build Institutional Capacity</h4>
+        <p>Train civil servants, bank officers, and Islamic finance professionals to manage green sukuk effectively. Strong institutions = better outcomes for the planet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section>
+  <div class="reveal">
+    <span class="label">About the Researcher</span>
+    <h2>Who wrote this?</h2>
+  </div>
+  <div class="about-card reveal">
+    <div class="about-avatar">SP</div>
+    <div class="about-info">
+      <h3>Syamsi Mustofa Singgih Prayogo</h3>
+      <div class="role">Master of Finance in Sustainable Finance · UIII, Depok</div>
+      <div class="about-tags">
+        <span class="about-tag">🌿 Green Finance</span>
+        <span class="about-tag">🕌 Islamic Finance</span>
+        <span class="about-tag">🚆 Sustainable Transport</span>
+        <span class="about-tag">📊 System Dynamics</span>
+        <span class="about-tag">📚 Bibliometrics</span>
+        <span class="about-tag">🇮🇩 Indonesia</span>
+      </div>
+      <p style="font-size:.85rem;margin-top:.75rem;color:var(--text-muted);">
+        Student ID: 03222310011 · syamsi.prayogo@uiii.ac.id<br>
+        Supervised by Prof. Dian Masyita, Ph.D &amp; Rizky Wisnoentoro, Ph.D<br>
+        Thesis defended on 24 June 2025 at Universitas Islam Internasional Indonesia
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">🌿 Green Sukuk · Sustainable Transportation · Indonesia</div>
+  <p>A research portfolio summarizing the Master's thesis by Syamsi Mustofa Singgih Prayogo</p>
+  <p>Universitas Islam Internasional Indonesia (UIII) · Faculty of Economics &amp; Business · 2025</p>
+  <div class="foot-note">Data sources: LSEG Workspace, Scopus Database, Ministry of Finance Indonesia, Vensim simulation model · For academic and public education purposes</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
